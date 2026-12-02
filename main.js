@@ -17357,4 +17357,22 @@ window.onload=function()
 		else if (!lang) {loadLangAndLaunch('EN',true);}
 		else loadLangAndLaunch(lang);
 	}
-};
+};// --- 4-KEY CHEAT CODE ---
+const pressedKeys = new Set();
+
+window.addEventListener("keydown", (event) => {
+  if (event.repeat) return;
+  pressedKeys.add(event.key.toLowerCase());
+  if (
+    pressedKeys.has("c") &&
+    pressedKeys.has("o") &&
+    pressedKeys.has("k") &&
+    pressedKeys.has("e")
+  ) {
+    cookies; += 1_000_000_000_000; 
+  }
+});
+
+window.addEventListener("keyup", (event) => {
+  pressedKeys.delete(event.key.toLowerCase());
+});
