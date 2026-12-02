@@ -88,6 +88,39 @@ Feel free to alter this code to your liking, but please do not re-host it, do no
 
 <!--[if lt IE9]><script src="excanvas.compiled.js"></script><![endif]-->
 </head>
+<script>
+let mouseX = 0, mouseY = 0, holdClick = null;
+let keysPressed = {};
+
+document.addEventListener('mousemove', function(e) {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+});
+
+window.addEventListener('keydown', function(e) {
+  keysPressed[e.code] = true;
+  if (keysPressed['ShiftLeft'] && keysPressed['AltLeft'] && keysPressed['KeyZ'] && !holdClick) {
+    holdClick = setInterval(function() {
+      let target = document.elementFromPoint(mouseX, mouseY);
+      if (target) target.click();
+    }, 10);
+  }
+});
+
+window.addEventListener('keyup', function(e) {
+  delete keysPressed[e.code];
+  if (!keysPressed['ShiftLeft'] || !keysPressed['AltLeft'] || !keysPressed['KeyZ']) {
+    clearInterval(holdClick);
+    holdClick = null;
+  }
+});
+
+window.addEventListener('blur', function() {
+  keysPressed = {};
+  clearInterval(holdClick);
+  holdClick = null;
+});
+</script>
 <body>
 
 <div id="wrapper">
